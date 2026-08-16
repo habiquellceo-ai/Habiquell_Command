@@ -1,0 +1,1 @@
+- [Expo package scope](expo-package-scope.md) — mobile-only dependencies must be installed against the Expo workspace package, not the monorepo root.

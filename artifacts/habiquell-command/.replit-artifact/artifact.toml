@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "Habiquell Command"
+description = "A private personal command center for daily planning, focused work, real progress tracking, reviews, and discipline routines for Abefe Habeeb Afolabi."
+version = "1.0.0"
+id = "artifacts/habiquell-command"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 23823
+
+[services.development]
+run = "pnpm --filter @workspace/habiquell-command run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/habiquell-command", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/habiquell-command", "run", "serve" ]
+
+[services.env]
+PORT = "23823"
+BASE_PATH = "/"

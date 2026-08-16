@@ -1,0 +1,636 @@
+Build a complete mobile app called HABIQUE​LL COMMAND.
+
+This is my private personal discipline and productivity app. It is NOT a public SaaS.
+
+Use a proper mobile-app architecture suitable for Android, preferably Expo/React Native, with native Android capabilities where required.
+
+IMPORTANT:
+- Build a REAL functional application, not a prototype or mockup.
+- Do not use fake activity, fake alarms, fake statistics, fake buttons, or placeholder functionality for core features.
+- Do not create unnecessary features that I did not request.
+- Make the app extremely beautiful, premium, modern and unmistakably Habiquell.
+- Mobile-first.
+- The app must work properly on Android.
+- Keep the architecture maintainable.
+- Persist user data.
+- Build the core product in this single project.
+- Do not stop at describing what you would do. Actually implement it.
+
+==================================================
+APP IDENTITY
+==================================================
+
+App name:
+Habiquell Command
+
+User:
+Abefe Habeeb Afolabi
+
+Purpose:
+
+Habiquell Command is my personal command center for discipline, planning, work, focus and progress.
+
+The philosophy is:
+
+PLAN → START → FOCUS → EXECUTE → REVIEW → PLAN AGAIN
+
+The app should help me become consistent by making me keep promises I make to myself.
+
+==================================================
+MAIN DASHBOARD
+==================================================
+
+Create a premium Command Center dashboard.
+
+Show:
+
+- Current live time
+- Gregorian date
+- Islamic/Hijri date
+- Time-based greeting
+- Today's plan
+- Today's most important goals
+- Work status
+- Current focus session
+- Discipline score
+- Current streak
+- Today's completed tasks
+- Daily progress
+- Quick actions
+
+The dashboard should immediately feel like a Habiquell product.
+
+Do NOT make it look like a generic todo app.
+
+==================================================
+9:00 PM DAILY PLANNING
+==================================================
+
+Every day at exactly 9:00 PM:
+
+TRIGGER A REAL AUDIBLE ALARM.
+
+This is extremely important.
+
+The alarm must:
+- Actually ring audibly on Android.
+- Also display a notification.
+- Work even when the app is not currently open, where Android permits it.
+- Use the correct native Android alarm mechanism.
+- Request only the permissions actually required.
+- Persist after the app is closed.
+- Reschedule appropriately after reboot where supported.
+
+Do NOT implement this as only a browser notification.
+Do NOT pretend a silent push notification is an alarm.
+
+When the alarm activates:
+
+Show:
+
+"Time to plan tomorrow."
+
+Open the planning interface.
+
+Require me to create tomorrow's plan.
+
+Allow:
+
+- Main goal
+- Important goals
+- Tasks
+- Priorities
+- Notes
+- Optional schedule
+
+Save everything persistently.
+
+==================================================
+8:30 AM WORK START
+==================================================
+
+Monday through Saturday only.
+
+Sunday must NOT trigger the work alarm.
+
+At exactly 8:30 AM:
+
+TRIGGER A REAL AUDIBLE ALARM.
+
+Also:
+
+- Show a notification.
+- Open/display the morning activation experience.
+- Say:
+
+"Good morning, Habiquell."
+
+Then show:
+
+"Here's your plan for today."
+
+Display the plan I created the previous night.
+
+Show:
+- Today's main goal
+- Priority tasks
+- Scheduled tasks
+- Important notes
+
+Provide:
+
+START WORK
+
+button.
+
+Again:
+
+This must be a real Android audible alarm plus notification.
+
+Do not implement it as notification-only.
+
+==================================================
+WORK MODE
+==================================================
+
+Create a real Work Mode.
+
+When Work Mode starts:
+
+Show:
+- Today's goals
+- Priority tasks
+- Focus timer
+- Current session
+- Progress
+- Work-session controls
+
+Allow:
+
+- Start
+- Pause
+- Resume
+- End session
+
+Record actual focus time.
+
+When a goal/task is completed, record the completion.
+
+Do not generate fake completion data.
+
+==================================================
+FOCUS TIMER
+==================================================
+
+Create a real focus timer.
+
+Features:
+- Start
+- Pause
+- Resume
+- Stop
+- Completed session tracking
+- Session duration
+- Daily focus total
+- Weekly focus total
+- Monthly focus total
+
+Persist completed sessions.
+
+==================================================
+DAILY REVIEW
+==================================================
+
+Create a daily review system.
+
+At the end of the day show:
+
+- What I planned
+- What I completed
+- What remains unfinished
+- Focus time
+- Work start time
+- Goals completed
+- Discipline result
+
+Allow me to add a short reflection.
+
+Save the review.
+
+==================================================
+DISCIPLINE SCORE
+==================================================
+
+Create a meaningful discipline score.
+
+The score must be based on actual activity.
+
+Consider:
+
+- Did I complete the previous night's plan?
+- Did I start work on time?
+- How many priorities were completed?
+- How much focused work was completed?
+- Did I complete the daily review?
+- Did I follow my planned schedule?
+
+Do NOT randomly generate scores.
+
+Explain the score clearly inside the UI.
+
+==================================================
+STREAKS
+==================================================
+
+Track real streaks:
+
+- Planning streak
+- Work streak
+- Goal completion streak
+- Focus streak
+- Overall discipline streak
+
+A streak should only increase based on actual completed activity.
+
+==================================================
+GOALS
+==================================================
+
+Support:
+
+- Daily goals
+- Weekly goals
+- Monthly goals
+- Long-term goals
+
+Each goal can have:
+
+- Title
+- Description
+- Priority
+- Deadline
+- Progress
+- Status
+
+Allow:
+- Create
+- Edit
+- Complete
+- Delete
+
+==================================================
+TASKS
+==================================================
+
+Create a real task system.
+
+Support:
+
+- Create
+- Edit
+- Complete
+- Delete
+- Priority
+- Deadline
+- Scheduled time
+- Recurring tasks
+- Notes
+
+==================================================
+WEEKLY REVIEW
+==================================================
+
+Create a weekly review dashboard.
+
+Show actual data:
+
+- Goals planned
+- Goals completed
+- Completion percentage
+- Total focus time
+- Work sessions
+- Days worked
+- Days missed
+- Discipline score
+- Planning consistency
+- Strongest day
+- Weakest day
+
+Provide useful insights based on actual data.
+
+==================================================
+MONTHLY REVIEW
+==================================================
+
+Create a monthly progress dashboard.
+
+Show:
+
+- Goal completion
+- Focus hours
+- Work days
+- Discipline score
+- Streaks
+- Planning consistency
+- Progress toward long-term goals
+
+==================================================
+CALENDAR
+==================================================
+
+Create a useful calendar.
+
+Display actual:
+
+- Goals
+- Tasks
+- Plans
+- Work sessions
+- Reviews
+
+Allow tapping a date to inspect that day's activity.
+
+==================================================
+ACHIEVEMENTS
+==================================================
+
+Create meaningful achievements.
+
+Examples:
+
+- First full week
+- 7-day planning streak
+- 10 focused sessions
+- 30 completed priorities
+- Consistent work-start streak
+
+Achievements must be unlocked only from real recorded activity.
+
+==================================================
+NOTES
+==================================================
+
+Allow notes to be connected to:
+
+- Daily plans
+- Goals
+- Tasks
+- Reviews
+- Work sessions
+
+==================================================
+SETTINGS
+==================================================
+
+Create a real settings section.
+
+Allow me to change:
+
+- 8:30 AM work alarm
+- 9:00 PM planning alarm
+- Work days
+- Alarm sound
+- Alarm behavior
+- Notifications
+- Theme
+- Name
+- Work Mode preferences
+- Focus timer preferences
+- Planning preferences
+- Data settings
+
+Changes must actually affect the application.
+
+Do not create fake switches.
+
+==================================================
+ALARM SETTINGS
+==================================================
+
+The alarm system must be native Android capable.
+
+Implement:
+
+- Real scheduled alarms
+- Audible alarm
+- Notification
+- Alarm enable/disable
+- Custom alarm times
+- Work-day selection
+- Planning alarm toggle
+- Work alarm toggle
+
+Handle Android permission requirements correctly.
+
+If exact background behavior differs by Android version/device, implement the correct supported mechanism instead of pretending it is guaranteed.
+
+==================================================
+DATA PERSISTENCE
+==================================================
+
+Persist:
+
+- Goals
+- Tasks
+- Daily plans
+- Weekly plans
+- Monthly goals
+- Reviews
+- Focus sessions
+- Discipline scores
+- Streaks
+- Achievements
+- Settings
+- Alarm schedules
+- Notes
+
+Closing and reopening the app must NOT erase data.
+
+Updating the app must NOT intentionally erase existing user data.
+
+==================================================
+DESIGN
+==================================================
+
+The design must be extraordinary.
+
+Habiquell identity should be obvious immediately.
+
+Use:
+
+- Premium typography
+- Beautiful cards
+- Smooth transitions
+- Excellent spacing
+- Elegant dark mode
+- Light mode
+- Subtle animations
+- Strong hierarchy
+- Premium icons
+- Modern navigation
+- Responsive layouts
+
+Avoid:
+- Generic Bootstrap-looking interfaces
+- Cheap-looking gradients
+- Excessive animations
+- Clutter
+- Fake dashboards
+
+The app should feel like a premium private command center.
+
+==================================================
+NAVIGATION
+==================================================
+
+Create a clean mobile navigation structure such as:
+
+HOME
+PLAN
+WORK
+PROGRESS
+SETTINGS
+
+Use appropriate navigation patterns.
+
+HOME:
+Command Center
+
+PLAN:
+Planning and goals
+
+WORK:
+Work Mode and focus
+
+PROGRESS:
+Scores, streaks, reviews and achievements
+
+SETTINGS:
+Preferences and alarm controls
+
+==================================================
+HOME EXPERIENCE
+==================================================
+
+The Home screen should prioritize:
+
+1. Greeting
+2. Current time
+3. Date
+4. Today's main objective
+5. Progress
+6. Work status
+7. Focus session
+8. Important quick actions
+
+Keep it visually clean.
+
+==================================================
+OFFLINE / RELIABILITY
+==================================================
+
+The core discipline system should continue functioning even if internet connectivity is unavailable.
+
+Do not make the daily plan, timer, goals or local alarm scheduling dependent on an internet connection.
+
+Use persistent local storage/database appropriately.
+
+==================================================
+PRIVACY
+==================================================
+
+This is a private personal app.
+
+Do not add advertising.
+
+Do not add unnecessary analytics.
+
+Do not request unnecessary permissions.
+
+==================================================
+ANDROID REQUIREMENTS
+==================================================
+
+Make this a genuine Android-capable application.
+
+Use native Android capabilities where necessary for:
+
+- Scheduled audible alarms
+- Notifications
+- Background alarm triggering
+- Boot rescheduling where supported
+- Other device functionality required by the specification
+
+Do not fake native functionality with web-only code.
+
+==================================================
+QUALITY CONTROL
+==================================================
+
+After implementation:
+
+- Run the project.
+- Test the major flows.
+- Fix compilation errors.
+- Fix runtime errors.
+- Fix navigation errors.
+- Fix state/persistence errors.
+- Verify alarms.
+- Verify notifications.
+- Verify planning.
+- Verify Work Mode.
+- Verify focus timer.
+- Verify daily review.
+- Verify scoring.
+- Verify streaks.
+- Verify settings.
+- Verify data persistence.
+
+Do not leave major features as TODOs.
+
+If something cannot technically be guaranteed on a particular Android version/device, implement the correct real solution and clearly expose the actual limitation rather than creating a fake feature.
+
+==================================================
+MOST IMPORTANT DAILY FLOW
+==================================================
+
+EVERY NIGHT:
+
+9:00 PM
+↓
+REAL AUDIBLE ALARM + NOTIFICATION
+↓
+PLAN TOMORROW
+↓
+SAVE PLAN
+
+NEXT MORNING:
+
+8:30 AM MONDAY-SATURDAY
+↓
+REAL AUDIBLE ALARM + NOTIFICATION
+↓
+GOOD MORNING HABIQUE​LL
+↓
+SHOW LAST NIGHT'S PLAN
+↓
+START WORK
+↓
+FOCUS
+↓
+COMPLETE GOALS
+↓
+END WORK
+↓
+DAILY REVIEW
+↓
+DISCIPLINE SCORE
+↓
+9:00 PM PLAN AGAIN
+
+This cycle is the heart of the entire application.
+
+Build the complete application now.
+
+Do not merely explain the implementation.
+Actually create the files, implement the features, test the application and fix errors.

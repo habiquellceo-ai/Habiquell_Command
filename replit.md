@@ -1,10 +1,11 @@
-# [Project name]
+# Habiquell Command
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Habiquell Command is a private, offline-first mobile command center for daily planning, focused work, progress tracking, reviews, and personal discipline.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/habiquell-command run dev` — run the Expo mobile preview
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -22,23 +23,35 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/habiquell-command/app/(tabs)/index.tsx` — mobile command center screens and navigation
+- `artifacts/habiquell-command/hooks/useCommandState.tsx` — local persistence, plans, tasks, focus sessions, scoring, reviews, and notifications
+- `artifacts/habiquell-command/constants/colors.ts` — Habiquell light and dark palettes
+- `artifacts/habiquell-command/assets/images/icon.png` — generated app icon and splash asset
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Core data is persisted locally with AsyncStorage so plans, focus sessions, and reviews remain available offline.
+- The app uses a single custom command-center surface with internal Home, Plan, Work, Progress, and Settings modes rather than generic platform tab styling.
+- Discipline score is derived from recorded plan, completion, work-start, focus, and review activity; it is never random.
+- Local notifications are scheduled through Expo Notifications when the user grants permission; Android battery and exact-delivery behavior is explained in Settings.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Home command center with live time, Gregorian/Hijri date, greeting, objective, progress, focus status, and quick actions.
+- Planning flow for an objective, notes, priority tasks, and important goals.
+- Work mode with a real pause/resume/stop focus timer and persisted completed sessions.
+- Progress view with an activity-derived discipline score, streaks, and daily reflection.
+- Settings for name, theme, local reminders, work days, and notification permission.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Private personal app for Abefe Habeeb Afolabi.
+- No ads, unnecessary analytics, or fake activity.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Expo Notifications must be permission-enabled before the reminder schedule can be applied.
+- Android may still apply battery-saving rules to background delivery; the UI states this limitation instead of promising unsupported behavior.
 
 ## Pointers
 
