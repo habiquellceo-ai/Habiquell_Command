@@ -58,7 +58,7 @@ export default function HomeScreen() {
     <View style={[styles.root, { backgroundColor: palette.background }]}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 18, paddingBottom: insets.bottom + 92, paddingHorizontal: 20 }} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <View style={styles.brandLockup}><Image source={require('../../assets/images/habiquell-icon.png')} style={styles.brandIcon} /><View><Text style={[styles.eyebrow, { color: palette.mutedForeground }]}>HABIQUÉLL COMMAND</Text><Text style={[styles.headerLabel, { color: palette.foreground }]}>Private discipline system</Text></View></View>
+          <View style={styles.brandLockup}><Image source={require('../../assets/images/habiquell-icon.png')} style={styles.brandIcon} /><View><Text style={[styles.eyebrow, { color: palette.mutedForeground }]}>HABIQUELL COMMAND</Text><Text style={[styles.headerLabel, { color: palette.foreground }]}>Private discipline system</Text></View></View>
           <Pressable onPress={() => openScreen('settings')} style={({ pressed }) => [styles.iconButton, { backgroundColor: palette.card, opacity: pressed ? 0.7 : 1 }]} testID="header-settings"><Feather name="settings" size={18} color={palette.foreground} /></Pressable>
         </View>
         {screen === 'home' && <HomeView palette={palette} command={command} openScreen={openScreen} />}
@@ -156,7 +156,7 @@ function SettingsView({ palette, command }: { palette: Palette; command: ReturnT
     <View style={styles.daysRow}>{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((label, index) => { const day = index + 1; const active = command.settings.workDays.includes(day); return <Pressable key={`${label}-${day}`} onPress={() => toggleDay(day)} style={[styles.dayChip, { backgroundColor: active ? palette.primary : palette.card, borderColor: active ? palette.primary : palette.border }]}><Text style={[styles.dayText, { color: active ? palette.primaryForeground : palette.mutedForeground }]}>{label}</Text></Pressable>; })}</View>
     <Pressable onPress={applyAlarms} style={({ pressed }) => [styles.primaryButton, { backgroundColor: palette.primary, opacity: pressed ? 0.8 : 1 }]}><Feather name="refresh-cw" size={17} color={palette.primaryForeground} /><Text style={[styles.primaryButtonText, { color: palette.primaryForeground }]}>APPLY REMINDER SCHEDULE</Text></Pressable>
     <View style={[styles.infoPanel, { backgroundColor: palette.secondary }]}><Feather name="info" size={17} color={palette.secondaryForeground} /><Text style={[styles.infoText, { color: palette.secondaryForeground }]}>Android may apply battery-saving rules to exact background delivery. Habiquell uses local scheduled notifications with sound and exposes permission state instead of pretending a guarantee.</Text></View>
-    <Text style={[styles.versionText, { color: palette.mutedForeground }]}>HABIQUÉLL COMMAND · PRIVATE MODE</Text>
+    <Text style={[styles.versionText, { color: palette.mutedForeground }]}>HABIQUELL COMMAND · PRIVATE MODE</Text>
   </>;
 }
 
