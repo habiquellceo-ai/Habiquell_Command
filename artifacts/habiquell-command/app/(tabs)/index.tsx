@@ -54,7 +54,6 @@ export default function HomeScreen() {
     { key: 'work', label: 'Work', icon: 'play-circle' }, { key: 'progress', label: 'Progress', icon: 'bar-chart-2' },
     { key: 'settings', label: 'Settings', icon: 'sliders' },
   ];
-  if (!command.ready) return <View style={[styles.loading, { backgroundColor: palette.background }]}><Image source={require('../../assets/images/habiquell-icon.png')} style={styles.loadingIcon} /><Text style={[styles.loadingText, { color: palette.foreground }]}>Preparing your command center</Text></View>;
   return (
     <View style={[styles.root, { backgroundColor: palette.background }]}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 18, paddingBottom: insets.bottom + 92, paddingHorizontal: 20 }} showsVerticalScrollIndicator={false}>

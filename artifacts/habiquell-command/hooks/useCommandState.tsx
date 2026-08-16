@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import * as Notifications from 'expo-notifications';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
@@ -89,16 +88,24 @@ const initialData: CommandData = {
   workStartTimes: {},
 };
 
-if (Platform.OS !== 'web') {
-  Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowAlert: true,
-      shouldPlaySound: true,
-      shouldSetBadge: false,
-      shouldShowBanner: true,
-      shouldShowList: true,
-    }),
-  });
+type NotificationsModule = typeof import('expo-notifications');
+let notificationsModule: NotificationsModule | null = null;
+
+async function getNotifications() {
+  if (Platform.OS === 'web') return null;
+  if (!notificationsModule) {
+    notificationsModule = await import('expo-notifications');
+    notificationsModule.setNotificationHandler({
+      handleNotification: async () => ({
+        shouldShowAlert: true,
+        shouldPlaySound: true,
+        shouldSetBadge: false,
+        shouldShowBanner: true,
+        shouldShowList: true,
+      }),
+    });
+  }
+  return notificationsModule;
 }
 
 type CommandContextValue = CommandData & {
@@ -343,8 +350,9 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
   };
 
   const requestNotifications = async () => {
-    if (Platform.OS === 'web') return false;
-    const permission = await Notifications.requestPermissionsAsync();
+    const notifications = await getNotifications();
+    if (!notifications) return false;
+    const permission = await notifications.requestPermissionsAsync();
     const granted = permission.granted;
     if (granted) {
       await updateData((current) => ({ ...current, settings: { ...current.settings, notificationsEnabled: true } }));
@@ -353,23 +361,24 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
   };
 
   const scheduleAlarms = async () => {
-    if (Platform.OS === 'web' || !data.settings.notificationsEnabled) return;
-    await Notifications.cancelAllScheduledNotificationsAsync();
+    const notifications = await getNotifications();
+    if (!notifications || !data.settings.notificationsEnabled) return;
+    await notifications.cancelAllScheduledNotificationsAsync();
     const [planningHour, planningMinute] = data.settings.planningTime.split(':').map(Number);
     const [workHour, workMinute] = data.settings.workTime.split(':').map(Number);
     if (data.settings.planningAlarmEnabled) {
-      await Notifications.scheduleNotificationAsync({
+      await notifications.scheduleNotificationAsync({
         content: { title: 'Time to plan tomorrow.', body: 'Keep the promise you made to yourself.', sound: 'default' },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: planningHour, minute: planningMinute },
+        trigger: { type: notifications.SchedulableTriggerInputTypes.DAILY, hour: planningHour, minute: planningMinute },
       });
     }
     if (data.settings.workAlarmEnabled) {
       await Promise.all(
         data.settings.workDays.map((weekday) =>
-          Notifications.scheduleNotificationAsync({
+          notifications.scheduleNotificationAsync({
             content: { title: 'Good morning, Habiquell.', body: "Here's your plan for today.", sound: 'default' },
             trigger: {
-              type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+              type: notifications.SchedulableTriggerInputTypes.WEEKLY,
               weekday,
               hour: workHour,
               minute: workMinute,

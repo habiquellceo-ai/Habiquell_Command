@@ -1,1 +1,2 @@
 - [Expo package scope](expo-package-scope.md) — mobile-only dependencies must be installed against the Expo workspace package, not the monorepo root.
+- [Expo first paint](expo-first-paint.md) — never gate the initial mobile screen on local hydration or optional native services; hydrate and import them after render.
